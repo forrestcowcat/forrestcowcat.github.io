@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forrest Cowcat: trance, and old software on new systems</title>
+<meta name="description" content="Forrest Cowcat is a trance DJ and producer who moves old programs to systems they were never written for: CowKit, XEphem, Nestopia Qt and cs50-msvc.">
+<link rel="canonical" href="https://forrestcowcat.github.io/">
+<meta property="og:title" content="Forrest Cowcat">
+<meta property="og:description" content="Trance, and old software on new systems.">
+<meta property="og:image" content="https://forrestcowcat.github.io/dj-forrest-cowcat.png">
+<meta property="og:url" content="https://forrestcowcat.github.io/">
+<link rel="icon" href="icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Forrest Cowcat","url":"https://forrestcowcat.github.io/",
+"sameAs":["https://github.com/forrestcowcat","https://www.instagram.com/forrestcowcat/","https://open.spotify.com/artist/3eb84Zpkfx3p3G3XPa1Gjz","https://soundcloud.com/sen-pei","https://orcid.org/0000-0001-6239-5720"]}
+</script>
+<style>
+/* the fonts: X's misc-fixed 9x15 and 7x13 bold, public domain, from CowKit; sharp at whole multiples of their height */
+@font-face { font-family: Fixed9x15; src: url(fixed9x15.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Fixed7x13B; src: url(fixed7x13b.woff2) format("woff2"); font-display: swap; }
+:root {
+  --desk: #304057; --spot: #232b39; --deep: #0f131b; --ink: #161b24;
+  --face: #c3cad6; --lit: #e6ebf2; --shade: #6f7b8f; --link: #17407a;
+  --text: #e6edf5; --glow: #6ec8ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--text); font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--glow); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #ffc400; outline-offset: 2px; }
+.desk { position: relative; overflow: hidden; }
+.spots { position: absolute; inset: 0; width: 100%; height: 100%; }
+main { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 28px 40px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; align-items: center; padding: 56px 0 64px; }
+h1 { font: 65px/1 Fixed7x13B, monospace; margin: 0 0 26px; -webkit-font-smoothing: none; }
+.hero p { margin: 0 0 16px; font-size: 20px; max-width: 27em; }
+
+/* a Motif window: light from the upper left, no rounded corners, no soft shadow */
+.win { background: var(--face); color: var(--ink); border: 3px solid; border-color: var(--lit) var(--shade) var(--shade) var(--lit); outline: 1px solid var(--deep); }
+.win > h2 { font: 26px/1 Fixed7x13B, monospace; -webkit-font-smoothing: none; margin: 0; padding: 9px 12px 8px; background: var(--spot); color: var(--text); border: 2px solid; border-color: #5a6b84 var(--deep) var(--deep) #5a6b84; }
+.win a { color: var(--link); }
+
+.shots { position: relative; aspect-ratio: 100 / 93; }
+.shot { position: absolute; width: 67%; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; z-index: 1; }
+.shot img { display: block; width: 100%; height: auto; outline: 1px solid var(--deep); }
+.shot span { display: block; font: 15px/1.35 Fixed9x15, monospace; color: var(--text); background: var(--deep); padding: 7px 9px; -webkit-font-smoothing: none; }
+.shot.a { left: 0; top: 0; }
+.shot.b { right: 0; bottom: 0; }
+.shot[aria-pressed=true] { z-index: 2; }
+
+.software { margin-bottom: 44px; }
+.row { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 4px 30px; padding: 20px 22px; border-top: 1px solid var(--shade); box-shadow: inset 0 1px 0 var(--lit); }
+.row:first-of-type { border-top: 0; box-shadow: none; }
+.row h3 { margin: 0; font-size: 21px; line-height: 1.3; }
+.row small { display: block; font-size: 15px; font-weight: normal; color: #3d485a; margin-top: 3px; }
+.row p { margin: 0; max-width: 42em; }
+.row p + p { margin-top: 8px; }
+
+.music { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); background: #20242a; color: var(--text); }
+.music > h2 { grid-column: 1 / -1; }
+.music img { display: block; width: 100%; height: 100%; object-fit: contain; background: #20242a; }
+.music div { padding: 34px 34px 34px 10px; align-self: center; }
+.music a { color: var(--glow); }
+.music .song { font-size: 27px; line-height: 1.35; margin: 0 0 18px; }
+.music ul { list-style: none; margin: 0; padding: 0; }
+.music li { margin: 9px 0; }
+.music .book { margin: 20px 0 0; font-size: 20px; }
+
+footer { position: relative; max-width: 1180px; margin: 0 auto; padding: 8px 28px 48px; font-size: 15px; color: #c5cfdd; }
+footer p { margin: 0 0 8px; max-width: 46em; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 36px 0 44px; gap: 30px; }
+  .row, .music { grid-template-columns: minmax(0, 1fr); }
+  .music div { padding: 6px 22px 28px; }
+  main { padding: 0 16px 28px; }
+  footer { padding: 4px 16px 36px; }
+}
+@media (max-width: 580px) { h1 { font-size: 39px; white-space: nowrap; } .music .song { font-size: 22px; } .shot { width: 78%; } .shots { aspect-ratio: 100 / 112; } .hero p { font-size: 18px; } }
+</style>
+</head>
+<body>
+<div class="desk">
+<svg class="spots" aria-hidden="true" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1400 1900">
+<g fill="#232b39">
+<path d="M-60 60C40-30 190-20 240 60s-20 120-110 130-70 110-160 90S-160 150-60 60Z"/>
+<path d="M520-40c90-30 250-20 270 50s-90 70-150 90-60 60-120 40-110-150 0-180Z"/>
+<path d="M1180 90c70-60 230-60 260 40s-10 210-100 200-70-80-140-90-90-90-20-150Z"/>
+<path d="M300 520c60-50 170-30 180 40s-50 60-70 120-110 60-140 0-30-110 30-160Z"/>
+<path d="M-40 820c80-40 160 10 150 90s60 90 40 170-170 80-220 10-50-230 30-270Z"/>
+<path d="M1240 760c80-20 200 20 190 110s-90 70-110 150-130 60-150-20 0-220 70-240Z"/>
+<path d="M560 1330c110-40 260-20 290 60s-60 90-150 90-80 80-160 60-90-170 20-210Z"/>
+<path d="M60 1560c80-50 200-10 190 70s-90 60-100 130-150 50-170-30 10-130 80-170Z"/>
+<path d="M1120 1500c90-60 270-30 300 70s-60 190-160 170-60-90-130-110-80-80-10-130Z"/>
+</g></svg>
+<main>
+<section class="hero">
+<div>
+<h1>Forrest Cowcat</h1>
+<p>I make trance, and I move old programs to systems they were never written for.</p>
+<p>Here is one astronomy program from 1990, twice. On Windows it still has its Unix buttons. On Linux it is a Windows program.</p>
+</div>
+<div class="shots">
+<button class="shot a" aria-pressed="true"><img src="skyview-windows.png" width="601" height="631" alt="XEphem's Sky View with its original Motif buttons in a Windows 10 window"><span>Windows 10: Motif, and no X server</span></button>
+<button class="shot b" aria-pressed="false"><img src="skyview-linux.png" width="612" height="656" alt="XEphem's Sky View with a Win32 interface in a Linux window"><span>Linux: Win32, and no Wine</span></button>
+</div>
+</section>
+
+<section class="win software">
+<h2>Software</h2>
+<div class="row"><h3><a href="https://github.com/forrestcowcat/cowkit">CowKit</a> <span lang="zh">猫包</span><small>C++17, MIT</small></h3>
+<p>What other toolkits have and yours does not. It carries JUCE and Motif programs to Qt 6, Motif programs to Windows, and Win32 programs to Linux. Every part was written because a real program needed it.</p></div>
+<div class="row"><h3><a href="https://github.com/forrestcowcat/xephem-win32">XEphem for Windows</a><small>C++17, MIT</small></h3>
+<p>Elwood Downey's planetarium, the one in the pictures above. Its Motif windows are drawn with Direct3D, and it has a native Win32 interface as well.</p></div>
+<div class="row"><h3><a href="https://github.com/forrestcowcat/nestopia-qt">Nestopia Qt</a><small>C++, GPL 2 or later</small></h3>
+<p>Martin Freij's NES emulator, moved from Win32 and DirectX 9 to Qt 6 with all 40 of its dialogs. A Pioneer DDJ-FLX4 can play it: the tempo fader changes the game's speed.</p></div>
+<div class="row"><h3><a href="https://github.com/forrestcowcat/cs50-msvc">cs50-msvc</a><small>C, MIT</small></h3>
+<div><p>The C programs of Harvard's CS50, compiled with Visual Studio. The change this needed in <code>cs50.h</code> is part of <a href="https://github.com/cs50/libcs50/pull/355">CS50's own library</a> since version 11.0.5.</p><p>The project itself is not made or endorsed by CS50.</p></div></div>
+<div class="row"><h3><a href="https://github.com/forrestcowcat/not-cowkit">not_cowkit</a> <span lang="zh">菲猫包</span><small>C++, LGPL 3 or GPL</small></h3>
+<p>The parts made from Qt's own source, kept apart because of its licence. Among them is a Direct3D 9 backend for Qt 6, written for Windows XP.</p></div>
+</section>
+
+<section class="win music">
+<h2>Music</h2>
+<img src="dj-forrest-cowcat.png" width="720" height="341" alt="DJ Forrest Cowcat">
+<div>
+<p class="song"><span lang="zh">如果我是 DJ，你会爱我吗</span><br>If I were a DJ, would you love me?</p>
+<ul>
+<li><a href="https://open.spotify.com/artist/3eb84Zpkfx3p3G3XPa1Gjz">Listen on Spotify</a></li>
+<li><a href="https://soundcloud.com/sen-pei">Listen on SoundCloud</a></li>
+<li><a href="https://www.youtube.com/watch?v=rkD7QUqlqDw">A State of Trance 1251, on YouTube</a></li>
+</ul>
+<p class="book">To book me, write to <a href="https://www.instagram.com/forrestcowcat/">@forrestcowcat</a> on Instagram.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>To John Ioannidis, your code fire burns forever in this repository.</p>
+<p><a href="https://github.com/forrestcowcat">GitHub</a>, <a href="https://www.instagram.com/forrestcowcat/">Instagram</a>, <a href="https://www.linkedin.com/in/forrestcowcat">LinkedIn</a>, <span lang="zh">兽人ID</span> <a href="https://orcid.org/0000-0001-6239-5720">ORCID</a></p>
+</footer>
+</div>
+<script>
+// the two pictures overlap: the one that is clicked comes to the front, as a window does
+const shots = [...document.querySelectorAll(".shot")];
+for (const s of shots) s.addEventListener("click", () => shots.forEach(o => o.setAttribute("aria-pressed", o === s)));
+</script>
+</body>
+</html>
